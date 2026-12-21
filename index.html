@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="description"
-		  content="">
+		  content="Black is a family of everyday apps made in Kenya, for job hunting, food ordering, property management, money tracking, music and more.">
 	<meta http-equiv="X-UA-Compatible"
 		  content="IE=edge">
 	<meta name="viewport"
@@ -13,12 +13,10 @@
 
 	<!-- Change address bar color Chrome, Firefox OS and Opera -->
 	<meta name="theme-color"
-		  content="#232323" />
+		  content="#111111" />
 	<!-- iOS Safari -->
 	<meta name="apple-mobile-web-app-status-bar-style"
-		  content="#232323">
-	<meta name="description"
-		  content="Landing page for Black" />
+		  content="#111111">
 
 	<!-- Title  -->
 	<title>Black</title>
@@ -41,23 +39,13 @@
 	<!-- Style CSS -->
 	<link rel="stylesheet"
 		  href="style.css">
-
-	<style>
-		.card {
-			/* Add shadows to create the "card" effect */
-			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-			transition: 0.3s;
-			border-radius: 50%;
-		}
-
-		/* On mouse-over, add a deeper shadow */
-		.card:hover {
-			box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
-		}
-	</style>
+	<link rel="stylesheet"
+		  href="css/home.css">
+	<link rel="stylesheet"
+		  href="css/motion.css">
 </head>
 
-<body style="background-image: url('img/PICT_20210502_204553 (1).jpg'); background-attachment: fixed;">
+<body class="home">
 	<!-- Preloader Start -->
 	<div id="preloader">
 		<div class="preload-content">
@@ -66,198 +54,211 @@
 	</div>
 	<!-- Preloader End -->
 
-	<!-- ***** Black Music Call to Action Area Start ***** -->
-	<div class="sonar-call-to-action-area">
-		<div class="backEnd-content">
-			<h2><span style="font-size: 200px;">Black</span></h2>
-		</div>
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<div class="call-to-action-content wow fadeInUp shadow"
-						 style="background-color: #232323;"
-						 data-wow-delay="0.5s">
-						<h2 class="text-white my-5 py-4">Welcome to Black</h2>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Black -->
-	<div class="my-card text-center p-5 w-25 mx-auto">
-		<center>
+	<!-- Hero -->
+	<header class="hero">
+		<div class="hero-word"
+			 aria-hidden="true"><span>Black</span></div>
+		<div class="container hero-content">
 			<img src="img/Black/android-chrome-512x512.png"
-				 width="100%"
-				 height="auto"
-				 class="my-5 p-2"
-				 style="background: rgba(255, 255, 255, 1);">
-		</center>
-	</div>
-	<!-- Black End -->
+				 class="hero-logo"
+				 alt="Black">
+			<h1 class="hero-title">Everyday apps, made in Kenya.</h1>
+			<p class="hero-lead">Find work, run your kitchen, manage your rentals and keep track of your money. Nine apps, one family.</p>
+			<nav class="hero-apps"
+				 aria-label="Black apps">
+				<a href="#app-mail"
+				   class="hero-app"
+				   data-name="Mail"><img src="img/Mail/android-chrome-192x192.png"
+						 alt="Black Mail"></a>
+				<a href="#app-pepper"
+				   class="hero-app"
+				   data-name="Pepper"><img src="img/Pepper/android-chrome-192x192.png"
+						 alt="Black Pepper"></a>
+				<a href="#app-music"
+				   class="hero-app"
+				   data-name="Music"><img src="img/Music/android-chrome-192x192.png"
+						 alt="Black Music"></a>
+				<a href="#app-money"
+				   class="hero-app"
+				   data-name="Money"><img src="img/Money/android-chrome-192x192.png"
+						 alt="Black Money"></a>
+				<a href="#app-property"
+				   class="hero-app"
+				   data-name="Property"><img src="img/Property/android-chrome-192x192.png"
+						 alt="Black Property"></a>
+				<a href="#app-photography"
+				   class="hero-app"
+				   data-name="Photography"><img src="img/Photography/android-chrome-192x192.png"
+						 alt="Black Photography"></a>
+				<a href="#app-gallery"
+				   class="hero-app"
+				   data-name="Gallery"><img src="img/Gallery/android-chrome-192x192.png"
+						 alt="Black Gallery"></a>
+				<a href="#app-developers"
+				   class="hero-app"
+				   data-name="Developers"><img src="img/Developers/android-chrome-192x192.png"
+						 alt="Black Developers"></a>
+				<a href="#app-tree"
+				   class="hero-app"
+				   data-name="Tree"><img src="img/Tree/android-chrome-192x192.png"
+						 alt="Black Tree"></a>
+			</nav>
+		</div>
+	</header>
+	<!-- Hero End -->
 
-	<div class="d-flex justify-content-center flex-wrap">
-		<!-- Black Music -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Music</h3>
-			<center>
-				<a href="https://music.black.co.ke">
-					<img src="img/Music/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(255, 215, 0, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">An online music store and social network.</p>
+	<!-- Apps -->
+	<main class="container apps">
+		<div class="apps-grid">
+			<!-- Black Mail -->
+			<a id="app-mail"
+			   href="https://mail.black.co.ke"
+			   class="tile tile--featured tile--mail">
+				<div class="tile-head">
+					<img src="img/Mail/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Mail</span>
+				</div>
+				<h2 class="tile-title">Job applications, done for you.</h2>
+				<p class="tile-text">Black Mail finds jobs that fit your CV every day, writes a cover letter for each one and sends the application from your own email address.</p>
+				<ul class="tile-points">
+					<li>New jobs matched to your CV, every day</li>
+					<li>A cover letter written for every job</li>
+					<li>Sent from your own email address</li>
+					<li>Free CV check to start</li>
+				</ul>
+				<span class="tile-cta">mail.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Mail End -->
+			<!-- Black Pepper -->
+			<a id="app-pepper"
+			   href="https://pepper.black.co.ke"
+			   class="tile tile--featured tile--pepper">
+				<div class="tile-head">
+					<img src="img/Pepper/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Pepper</span>
+				</div>
+				<h2 class="tile-title">Your kitchen, taking orders online.</h2>
+				<p class="tile-text">Put your menu on a link, and customers order from their phones. You get paid by M-Pesa or cash.</p>
+				<ul class="tile-points">
+					<li>No app or account needed for customers</li>
+					<li>A chime and a notification for every new order</li>
+					<li>Each customer sees when their order is ready</li>
+				</ul>
+				<span class="tile-cta">pepper.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Pepper End -->
+			<!-- Black Music -->
+			<a id="app-music"
+			   href="https://music.black.co.ke"
+			   class="tile tile--wide tile--music">
+				<div class="tile-head">
+					<img src="img/Music/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Music</span>
+				</div>
+				<h2 class="tile-title">Post your music. Get paid.</h2>
+				<p class="tile-text">A music store and social network where artists sell their songs and videos, and fans follow, comment and sing karaoke.</p>
+				<span class="tile-cta">music.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Music End -->
+			<!-- Black Money -->
+			<a id="app-money"
+			   href="https://money.black.co.ke"
+			   class="tile tile--money">
+				<div class="tile-head">
+					<img src="img/Money/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Money</span>
+				</div>
+				<h2 class="tile-title">See where every shilling goes.</h2>
+				<p class="tile-text">Reads your transaction SMS and receipts and sorts your spending into categories, with monthly totals.</p>
+				<span class="tile-cta">money.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Money End -->
+			<!-- Black Property -->
+			<a id="app-property"
+			   href="https://property.black.co.ke"
+			   class="tile tile--property">
+				<div class="tile-head">
+					<img src="img/Property/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Property</span>
+				</div>
+				<h2 class="tile-title">Rent, invoiced and collected.</h2>
+				<p class="tile-text">Automatic rent and water invoices, M-Pesa payments, a tenant app and your monthly rental income tax, all worked out for you.</p>
+				<span class="tile-cta">property.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Property End -->
+			<!-- Black Photography -->
+			<a id="app-photography"
+			   href="https://photography.black.co.ke"
+			   class="tile tile--photography">
+				<div class="tile-head">
+					<img src="img/Photography/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Photography</span>
+				</div>
+				<h2 class="tile-title">Weddings, portraits and events.</h2>
+				<p class="tile-text">Wedding stories, natural-light portraits and event coverage. Book your date over WhatsApp or a call.</p>
+				<span class="tile-cta">photography.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Photography End -->
+			<!-- Black Gallery -->
+			<a id="app-gallery"
+			   href="https://gallery.black.co.ke"
+			   class="tile tile--gallery">
+				<div class="tile-head">
+					<img src="img/Gallery/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Gallery</span>
+				</div>
+				<h2 class="tile-title">A weekly photo challenge.</h2>
+				<p class="tile-text">Post a photo between Monday and Friday. The most-liked photo wins cash, paid straight to M-Pesa.</p>
+				<span class="tile-cta">gallery.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Gallery End -->
+			<!-- Black Developers -->
+			<a id="app-developers"
+			   href="https://developers.black.co.ke"
+			   class="tile tile--developers">
+				<div class="tile-head">
+					<img src="img/Developers/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Developers</span>
+				</div>
+				<h2 class="tile-title">Software, built to order.</h2>
+				<p class="tile-text">A software consultancy that designs and builds web and mobile apps for businesses.</p>
+				<span class="tile-cta">developers.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Developers End -->
+			<!-- Black Tree -->
+			<a id="app-tree"
+			   href="https://tree.black.co.ke"
+			   class="tile tile--tree">
+				<div class="tile-head">
+					<img src="img/Tree/android-chrome-192x192.png"
+						 class="tile-icon"
+						 alt="">
+					<span class="tile-name">Black Tree</span>
+				</div>
+				<h2 class="tile-title">Your family, branch by branch.</h2>
+				<p class="tile-text">Map your family by generation and branch, and invite relatives to join with a link.</p>
+				<span class="tile-cta">tree.black.co.ke <span aria-hidden="true">&rarr;</span></span>
+			</a>
+			<!-- Black Tree End -->
 		</div>
-		<!-- Black Music End -->
-		<!-- Black Pay -->
-		<!-- <div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Pay</h3>
-			<center>
-				<a href="https://pay.black.co.ke">
-					<img src="img/Pay/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(0, 111, 62, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Payment Gateway and Parking payment system.</p>
-		</div> -->
-		<!-- Black Pay End -->
-		<!-- Black Property -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Property</h3>
-			<center>
-				<a href="https://property.black.co.ke">
-					<img src="img/Property/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(0, 123, 255, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Property Management CRM.</p>
-		</div>
-		<!-- Black Property End -->
-		<!-- Black Photography -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Photography</h3>
-			<center>
-				<a href="https://photography.black.co.ke">
-					<img src="img/Photography/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card"
-						 style="background: rgba(255, 255, 255, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Landing page for a Photography Business.</p>
-		</div>
-		<!-- Black Photography End -->
-		<!-- Black Money -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Money</h3>
-			<center>
-				<a href="https://money.black.co.ke">
-					<img src="img/Money/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card"
-						 style="background: rgba(255, 255 255, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Money Management App.</p>
-		</div>
-		<!-- Black Money End -->
-		<!-- Black Developers -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Developers</h3>
-			<center>
-				<a href="https://developers.black.co.ke">
-					<img src="img/Developers/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(35, 35, 35, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Landing Page for Black Developers, a Software Solutions Consultancy.</p>
-		</div>
-		<!-- Black Developers End -->
-		<!-- Black Tree -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Tree</h3>
-			<center>
-				<a href="https://tree.black.co.ke">
-					<img src="img/Tree/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(35, 35, 35, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Landing Page for Black Tree, a Software Solutions Consultancy.</p>
-		</div>
-		<!-- Black Tree End -->
-		 <!-- Black Mail -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Mail</h3>
-			<center>
-				<a href="https://mail.black.co.ke">
-					<img src="img/Mail/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(35, 35, 35, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Landing Page for Black Mail, a Mail Client with Read Receipts.</p>
-		</div>
-		<!-- Black Mail End -->
-		 <!-- Black Gallery -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Gallery</h3>
-			<center>
-				<a href="https://gallery.black.co.ke">
-					<img src="img/Gallery/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(35, 35, 35, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">A Landing Page for Black Gallery, an Online Photo Competition.</p>
-		</div>
-		<!-- Black Gallery End -->
-		<!-- Black Pepper -->
-		<div class="my-card text-center px-5 w-25"
-			 style="background-color: #232323;">
-			<h3 class="mt-5 mb-5 text-white">Black Pepper</h3>
-			<center>
-				<a href="https://pepper.black.co.ke">
-					<img src="img/Pepper/android-chrome-512x512.png"
-						 width="100%"
-						 height="auto"
-						 class="card p-2"
-						 style="background: rgba(35, 35, 35, 1);">
-				</a>
-			</center>
-			<p class="text-white mt-5">Order food from your neighbourhood kitchen.</p>
-		</div>
-		<!-- Black Pepper End -->
-	</div>
+	</main>
+	<!-- Apps End -->
 
 	<!-- Footer -->
 	<footer class="text-center py-5"
@@ -287,6 +288,8 @@
 	<script src="js/plugins.js"></script>
 	<!-- Active js -->
 	<script src="js/active.js"></script>
+	<!-- Motion js -->
+	<script src="js/motion.js"></script>
 
 	<script>
 		/*
