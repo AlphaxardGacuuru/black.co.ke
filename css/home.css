@@ -179,7 +179,7 @@ body.home {
 	width: 44px;
 	height: 44px;
 	border-radius: 12px;
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tile-fg) 30%, transparent), 0 10px 24px rgba(0, 0, 0, 0.35);
+	box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .tile--featured .tile-icon {
@@ -293,6 +293,12 @@ body.home {
 
 .tile--property {
 	--tile-bg: #0062cc;
+}
+
+.tile--lotus {
+	--tile-bg: #ff4696;
+	--tile-fg: #1a1a1a;
+	--tile-muted: rgba(26, 26, 26, 0.82);
 }
 
 .tile--photography {
