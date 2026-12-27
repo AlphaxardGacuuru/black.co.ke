@@ -1,0 +1,75 @@
+name: Build
+
+# Runs the tests, then marks the commit as safe to deploy by uploading
+# <commit sha>.passed to the `builds` release. The site has no build step.
+# The Forge deploy script waits for that file, so a commit whose tests fail is
+# never deployed.
+
+on:
+  push:
+    branches: [master]
+  # Pull requests run the same checks, but don't upload
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.sha }}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  BUILDS_TO_KEEP: 10
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check that the manifest is valid and no page links to a missing file
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os, re, sys
+
+          json.load(open("manifest.webmanifest"))
+          missing = []
+          for page in glob.glob("*.html"):
+              for url in re.findall(r'(?:src|href)="([^"#?]+)', open(page, encoding="utf-8").read()):
+                  if re.match(r"[a-z]+:|//", url):
+                      continue
+                  if not os.path.exists(url.lstrip("/") or "index.html"):
+                      missing.append(f"{page}: {url}")
+          sys.exit("Missing files:\n" + "\n".join(missing) if missing else 0)
+          EOF
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Mark the commit as passed
+        run: echo "$GITHUB_SHA" > "$GITHUB_SHA.passed"
+
+      - name: Upload to the builds release
+        if: github.event_name != 'pull_request'
+        run: |
+          gh release view builds > /dev/null 2>&1 || gh release create builds \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Deploy builds" \
+            --notes "Made by the Build workflow, one file per commit whose tests passed. The Forge deploy waits for them; do not delete this release."
+          gh release upload builds "$GITHUB_SHA.passed" --clobber
+
+      - name: Prune old builds
+        if: github.event_name != 'pull_request'
+        run: |
+          gh release view builds --json assets \
+            --jq ".assets | sort_by(.createdAt) | reverse | .[${BUILDS_TO_KEEP}:] | .[].name" \
+            | xargs -r -n1 gh release delete-asset builds --yes
